@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-bdi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.burundimarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-bdi")
+  (:iri-base "https://itonami.cloud/ns/burundi-market-entry-compliance#")
+
+  (class :burundi-market-entry-compliance/ProcurementOrgan
+    (:extends [:kotoba/Resource])
+    (:implements [:burundi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :burundi-market-entry-compliance/entityId)
+    (:required [:burundi-market-entry-compliance/entityId :burundi-market-entry-compliance/orgCode :burundi-market-entry-compliance/statutoryRole :burundi-market-entry-compliance/legalBasis :burundi-market-entry-compliance/isActive :burundi-market-entry-compliance/lastVerifiedAt])
+    (:invariant "Every MarketEntryPhase must be linked to exactly one ProcurementOrgan whose statutoryRole matches the phase's functional requirement (passat")
+    (:meaning "Structural invariant ensuring every procurement operation is governed by exactly one of CGMP, DNCMP, or ARMP"))
+
+  (class :burundi-market-entry-compliance/CommercialRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:burundi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :burundi-market-entry-compliance/entityId)
+    (:required [:burundi-market-entry-compliance/entityId :burundi-market-entry-compliance/rcsNumber :burundi-market-entry-compliance/nifNumber :burundi-market-entry-compliance/legalForm :burundi-market-entry-compliance/registrationDate :burundi-market-entry-compliance/isActive])
+    (:invariant "A CommercialRegistryEntry must have both rcsNumber and nifNumber populated; neither may be null when isActive is true.")
+    (:meaning "Data integrity invariant linking RCS and NIF identifiers"))
+
+  (class :burundi-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:burundi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :burundi-market-entry-compliance/entityId)
+    (:required [:burundi-market-entry-compliance/entityId :burundi-market-entry-compliance/phaseCode :burundi-market-entry-compliance/status :burundi-market-entry-compliance/startedAt :burundi-market-entry-compliance/completedAt :burundi-market-entry-compliance/complianceScore])
+    (:invariant "A ComplianceActor cannot advance to phaseCode AWARD unless all linked StatuteProvisions with isMandatory=true have been satisfied.")
+    (:meaning "Compliance gate invariant"))
+
+  (class :burundi-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:burundi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :burundi-market-entry-compliance/entityId)
+    (:required [:burundi-market-entry-compliance/entityId :burundi-market-entry-compliance/provisionReference :burundi-market-entry-compliance/chapter :burundi-market-entry-compliance/isMandatory :burundi-market-entry-compliance/sanctionType :burundi-market-entry-compliance/effectiveFrom])
+    (:invariant "A GovernanceDirective with isEnforceable=false must not be linked to any MarketEntryPhase with status COMPLETED.")
+    (:meaning "Governance invariant for directive application"))
+
+  (class :burundi-market-entry-compliance/ComplianceActor
+    (:extends [:kotoba/Resource])
+    (:implements [:burundi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :burundi-market-entry-compliance/entityId)
+    (:required [:burundi-market-entry-compliance/entityId :burundi-market-entry-compliance/actorName :burundi-market-entry-compliance/registrationRef :burundi-market-entry-compliance/riskTier :burundi-market-entry-compliance/lastAssessedAt :burundi-market-entry-compliance/isDebarred])
+    (:invariant "When a ComplianceActor's isDebarred is set to true, all associated MarketEntryPhases with status IN_PROGRESS must be transitioned to REJECTE")
+    (:meaning "Sanction propagation invariant"))
+
+  (class :burundi-market-entry-compliance/GovernanceDirective
+    (:extends [:kotoba/Resource])
+    (:implements [:burundi-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :burundi-market-entry-compliance/entityId)
+    (:required [:burundi-market-entry-compliance/entityId :burundi-market-entry-compliance/directiveCode :burundi-market-entry-compliance/issuingOrgan :burundi-market-entry-compliance/directiveType :burundi-market-entry-compliance/issuedAt :burundi-market-entry-compliance/isEnforceable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy-level directive issued by ARMP or another procurement organ to govern market-entry operations or resolve disputes."))
+
+  (relation :burundi-market-entry-compliance/organOverseesPhase
+    (:from :burundi-market-entry-compliance/ProcurementOrgan)
+    (:to :burundi-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :burundi-market-entry-compliance/entityId))
+
+  (relation :burundi-market-entry-compliance/registryEntryBelongsToActor
+    (:from :burundi-market-entry-compliance/CommercialRegistryEntry)
+    (:to :burundi-market-entry-compliance/ComplianceActor)
+    (:foreign-key :burundi-market-entry-compliance/entityId))
+
+  (relation :burundi-market-entry-compliance/actorSubjectToProvision
+    (:from :burundi-market-entry-compliance/ComplianceActor)
+    (:to :burundi-market-entry-compliance/StatuteProvision)
+    (:foreign-key :burundi-market-entry-compliance/entityId))
+
+  (relation :burundi-market-entry-compliance/organIssuesDirective
+    (:from :burundi-market-entry-compliance/ProcurementOrgan)
+    (:to :burundi-market-entry-compliance/GovernanceDirective)
+    (:foreign-key :burundi-market-entry-compliance/entityId))
+
+  (relation :burundi-market-entry-compliance/directiveGovernsPhase
+    (:from :burundi-market-entry-compliance/GovernanceDirective)
+    (:to :burundi-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :burundi-market-entry-compliance/entityId))
+
+  (action :burundi-market-entry-compliance/register-commercial-entity
+    (:target :burundi-market-entry-compliance/CommercialRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a new RCS/NIF registration record for a Burundian commercial entity."))
+
+  (action :burundi-market-entry-compliance/initiate-market-entry-phase
+    (:target :burundi-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new compliance phase for a supplier's market-entry workflow under the applicable procurement organ."))
+
+  (action :burundi-market-entry-compliance/assess-actor-compliance
+    (:target :burundi-market-entry-compliance/ComplianceActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a compliance assessment against applicable statute provisions and update the actor's risk tier and score."))
+
+  (action :burundi-market-entry-compliance/issue-governance-directive
+    (:target :burundi-market-entry-compliance/GovernanceDirective)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new regulatory, sanction, or dispute-resolution directive issued by a procurement organ."))
+
+  (action :burundi-market-entry-compliance/debar-actor
+    (:target :burundi-market-entry-compliance/ComplianceActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set the debarment flag on a compliance actor and record the associated sanction directive."))
+
+)
