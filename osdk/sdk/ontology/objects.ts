@@ -1,6 +1,6 @@
-export { CommercialRegistryEntry } from './objects/CommercialRegistryEntry.js';
-export { ComplianceActor } from './objects/ComplianceActor.js';
-export { GovernanceDirective } from './objects/GovernanceDirective.js';
-export { MarketEntryPhase } from './objects/MarketEntryPhase.js';
-export { ProcurementOrgan } from './objects/ProcurementOrgan.js';
-export { StatuteProvision } from './objects/StatuteProvision.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166BdiConceptNode } from './objects/Iso3166BdiConceptNode.js';
+export { Iso3166BdiCrosswalkEdge } from './objects/Iso3166BdiCrosswalkEdge.js';
+export { Iso3166BdiReceipt } from './objects/Iso3166BdiReceipt.js';
+export { Iso3166BdiSchemeEntry } from './objects/Iso3166BdiSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
