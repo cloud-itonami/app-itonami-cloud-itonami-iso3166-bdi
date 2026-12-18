@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommercialRegistryEntry } from './CommercialRegistryEntry.js';
-import type { StatuteProvision } from './StatuteProvision.js';
+import type { Iso3166BdiSchemeEntry } from './Iso3166BdiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceActor {
+export namespace Iso3166BdiReceipt {
   export type PropertyKeys =
-    | 'actorName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDebarred'
-    | 'lastAssessedAt'
-    | 'registrationRef'
-    | 'riskTier'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableProvisions: StatuteProvision.ObjectSet;
-    readonly registryEntry: $SingleLinkAccessor<CommercialRegistryEntry>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166BdiSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace ComplianceActor {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace ComplianceActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsDebarred'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDebarred: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAssessedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationRef'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationRef: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskTier'
+     *   display name: 'RootCid'
      */
-    readonly riskTier: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ComplianceActor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceActor, ComplianceActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BdiReceipt, Iso3166BdiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceActor.Props = keyof ComplianceActor.Props,
-  > = $Osdk.Instance<ComplianceActor, OPTIONS, K>;
+    K extends keyof Iso3166BdiReceipt.Props = keyof Iso3166BdiReceipt.Props,
+  > = $Osdk.Instance<Iso3166BdiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceActor.Props = keyof ComplianceActor.Props,
+    K extends keyof Iso3166BdiReceipt.Props = keyof Iso3166BdiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceActor extends $ObjectTypeDefinition {
+export interface Iso3166BdiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceActor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166BdiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceActor.ObjectSet;
-    props: ComplianceActor.Props;
-    linksType: ComplianceActor.Links;
-    strictProps: ComplianceActor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ComplianceActor';
-    description: "A registered supplier, bidder, or economic operator seeking market-entry authorization under Burundi's public procurement framework.";
-    displayName: 'Compliance Actor';
+    objectSet: Iso3166BdiReceipt.ObjectSet;
+    props: Iso3166BdiReceipt.Props;
+    linksType: Iso3166BdiReceipt.Links;
+    strictProps: Iso3166BdiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166BdiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-BDI.';
+    displayName: 'ISO3166-BDI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface ComplianceActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableProvisions: $ObjectMetadata.Link<StatuteProvision, true>;
-      registryEntry: $ObjectMetadata.Link<CommercialRegistryEntry, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166BdiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorName'
+       *   display name: 'CanonicalTargetId'
        */
-      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface ComplianceActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface ComplianceActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDebarred'
+       *   display name: 'OntologyVerificationState'
        */
-      isDebarred: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAssessedAt'
+       *   display name: 'ReceiptId'
        */
-      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationRef'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationRef: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskTier'
+       *   display name: 'RootCid'
        */
-      riskTier: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ComplianceActor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceActor';
+    rid: 'ri.Iso3166BdiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceActor = {
+export const Iso3166BdiReceipt = {
   type: 'object',
-  apiName: 'ComplianceActor',
+  apiName: 'Iso3166BdiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceActor',
+    rid: 'ri.Iso3166BdiReceipt',
   },
-} satisfies ComplianceActor & { internalDoNotUseMetadata: { rid: string } } as ComplianceActor;
+} satisfies Iso3166BdiReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166BdiReceipt;
